@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mepirex.github.io/Consport/sitemap.xml

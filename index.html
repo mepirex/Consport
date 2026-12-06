@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="CONSPORT loue des conteneurs maritimes aménagés en logements temporaires aux villes et aux organismes qui hébergent des personnes en itinérance. Idée à l'étude, projet étudiant HEC Montréal.">
+<title>CONSPORT logements temporaires</title>
+<link rel="canonical" href="https://mepirex.github.io/Consport/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1f4aa8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:site_name" content="CONSPORT">
+<meta property="og:title" content="CONSPORT logements temporaires">
+<meta property="og:description" content="CONSPORT loue des conteneurs maritimes aménagés en logements temporaires aux villes et aux organismes qui hébergent des personnes en itinérance. Idée à l'étude, projet étudiant HEC Montréal.">
+<meta property="og:url" content="https://mepirex.github.io/Consport/">
+<meta property="og:image" content="https://mepirex.github.io/Consport/img/still-fleet.jpg">
+<meta property="og:image:alt" content="Image de concept : des unités d'habitation colorées alignées sur un terrain, à côté d'un camion.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky header; corrugated-blue hero (text left, concept image right); fact strip; sections alternate white and snow in one centred 1120px column; deep-blue corrugated call-to-action band; ink footer. Single light theme on purpose. */
+:root{
+  --blue:#1f4aa8;
+  --deep:#0e2a6b;
+  --orange:#f47735;
+  --ink:#101a33;
+  --steel:#5a6678;
+  --snow:#f2f5f8;
+  --paper:#ffffff;
+  --rule:#d3dae4;
+  --orange-ink:#8a3208;
+  --orange-tint:#fde7da;
+  --chart-buy:#d4561b;
+  --chart-rent:#1f4aa8;
+  --display:'Archivo Black','Arial Black',Impact,sans-serif;
+  --body:'Source Sans 3','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --gutter:clamp(16px,4vw,40px);
+  --measure:65ch;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.55 var(--body);text-rendering:optimizeLegibility}
+img,svg,video{max-width:100%}
+img,video{display:block;height:auto}
+h1,h2,h3,h4,p,ul,ol,dl,figure{margin:0}
+h1,h2,h3,h4{text-wrap:balance}
+h1,h2{font-family:var(--display);font-weight:400;font-synthesis:none;letter-spacing:-.005em}
+h2{font-size:clamp(1.7rem,4.2vw,2.7rem);line-height:1.06;color:var(--ink)}
+h3,h4{font:700 1.25rem/1.25 var(--body)}
+p{text-wrap:pretty}
+a{color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--deep)}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.on-dark :focus-visible{outline-color:#fff}
+.wrap{width:min(1120px,100% - 2 * var(--gutter));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--ink);color:#fff;padding:10px 14px;border-radius:3px}
+.skip:focus{left:8px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 22px;border:2px solid transparent;border-radius:4px;font:700 1.0625rem/1.2 var(--body);text-align:center;text-decoration:none;cursor:pointer}
+.btn--primary{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.btn--primary:hover{background:#ff8c4f;border-color:#ff8c4f;color:var(--ink)}
+.btn--ghost{background:transparent;border-color:#fff;color:#fff}
+.btn--ghost:hover{background:#fff;color:var(--deep)}
+.btn--sm{min-height:44px;padding:9px 16px;font-size:1rem}
+.btn--big{min-height:56px;padding:14px 28px;font-size:1.1875rem}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--rule)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--blue);text-decoration:none}
+.brand svg{width:40px;height:25px;flex:none}
+.brand-word{font:400 1.2rem/1 var(--display);letter-spacing:.03em}
+.nav{display:none}
+@media (min-width:920px){
+  .nav{display:flex;gap:6px;margin-left:auto;margin-right:18px}
+  .nav a{padding:10px 12px;color:var(--ink);font-weight:600;text-decoration:none;border-radius:3px}
+  .nav a:hover{background:var(--snow);color:var(--deep)}
+}
+@media (max-width:359px){.brand-word{font-size:1rem}.site-head .btn--sm{padding:9px 10px;font-size:.9375rem}}
+
+/* Hero */
+.hero{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 7px,rgba(0,0,0,.10) 7px 14px),var(--blue);color:#fff;border-bottom:12px solid var(--orange);overflow-x:clip}
+.hero .wrap{display:grid;gap:36px;align-items:center;padding-block:clamp(36px,7vw,76px)}
+@media (min-width:880px){.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px}}
+.hero h1{font-size:clamp(2.6rem,6.6vw,4.9rem);line-height:.98;color:#fff}
+.hero .lead{margin-top:20px;max-width:34em;font-size:clamp(1.125rem,2.2vw,1.375rem);line-height:1.45;color:#fff}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-actions .btn--ghost{padding:14px 20px;font-size:1.0625rem}
+.hero-note{margin-top:14px;font-size:1rem;color:#dbe5f8}
+.status{display:inline-block;margin-top:22px;padding:7px 12px;border:2px solid #fff;font-size:1rem;line-height:1.35;color:#fff}
+.hero-fig,.fig-wrap{position:relative}
+.hero-fig::before{content:"";position:absolute;inset:12px -12px -12px 12px;background:var(--orange)}
+.hero-fig img{position:relative;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:60% 50%;background:var(--ink)}
+.concept{position:absolute;left:0;bottom:0;z-index:2;padding:5px 9px;background:var(--ink);color:#fff;font:600 .8125rem/1.2 var(--body)}
+
+/* Fact strip */
+.facts{background:var(--paper);border-bottom:1px solid var(--rule)}
+.facts .wrap{display:grid}
+.fact{display:grid;gap:8px;align-content:start;padding:22px 0;border-top:1px solid var(--rule)}
+.fact:first-child{border-top:0}
+.fact-lead{font:400 1.3rem/1.15 var(--display);color:var(--deep)}
+.fact p+p{margin-top:2px}
+@media (min-width:820px){
+  .facts .wrap{grid-template-columns:repeat(3,1fr)}
+  .fact{padding:30px 28px;border-top:0;border-left:1px solid var(--rule)}
+  .fact:first-child{padding-left:0;border-left:0}
+}
+
+/* Sections */
+.sec{padding-block:clamp(48px,8vw,96px)}
+.sec--snow{background:var(--snow)}
+.sec-head{max-width:48rem;margin-bottom:clamp(24px,4vw,40px)}
+.sec-head p{margin-top:14px;max-width:var(--measure)}
+.tag{display:inline-block;padding:3px 8px;border:1.5px solid;border-radius:3px;font:600 .8125rem/1.2 var(--body);white-space:nowrap}
+.tag--src{color:var(--deep);background:#fff;border-color:var(--blue)}
+.tag--est{color:var(--orange-ink);background:var(--orange-tint);border-color:var(--orange-ink)}
+.small{font-size:.9375rem;color:var(--steel)}
+
+/* Who */
+.who-main{display:grid;background:var(--paper);border:1px solid var(--rule)}
+.who-main figure{position:relative;min-height:clamp(200px,52vw,300px)}
+.who-main figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who-main .body{display:grid;gap:14px;align-content:center;padding:clamp(20px,3vw,36px)}
+.who-main h3{font-size:1.5rem}
+.who-main .body p{max-width:var(--measure)}
+@media (min-width:780px){.who-main{grid-template-columns:1.05fr 1fr}}
+.bridge{margin-top:clamp(28px,4vw,44px);max-width:46rem}
+.bridge h3{font-size:1.5rem}
+.bridge p{margin-top:8px;max-width:var(--measure)}
+.who-sub{display:grid;gap:18px;margin-top:20px}
+@media (min-width:780px){.who-sub{grid-template-columns:repeat(3,1fr)}}
+.who-sub article{display:grid;grid-template-rows:auto 1fr;background:var(--paper);border:1px solid var(--rule)}
+.who-sub figure{position:relative}
+.who-sub img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.who-sub .body{display:grid;gap:6px;align-content:start;padding:16px 18px 20px}
+
+/* Problem ledger */
+.ledger{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.ledger li{display:grid;gap:8px 28px;padding:22px 0;border-bottom:1px solid var(--rule)}
+@media (min-width:780px){.ledger li{grid-template-columns:minmax(210px,.36fr) 1fr;align-items:start}}
+.fig{font:400 clamp(1.9rem,4.6vw,2.9rem)/1 var(--display);color:var(--blue);font-variant-numeric:tabular-nums}
+.ledger p{max-width:var(--measure)}
+.ledger .src{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px;font-size:.9375rem;color:var(--steel)}
+.pivot{margin-top:clamp(24px,4vw,36px);max-width:46rem;font:400 clamp(1.3rem,3vw,1.75rem)/1.2 var(--display);color:var(--deep);text-wrap:balance}
+
+/* Offer */
+.offer-grid{display:grid;gap:28px}
+@media (min-width:820px){.offer-grid{grid-template-columns:1fr 1fr;gap:48px}}
+.offer-grid h3{margin-bottom:10px}
+.inc{list-style:none;padding:0;display:grid;gap:10px}
+.inc li{position:relative;padding-left:26px}
+.inc li::before{content:"";position:absolute;left:0;top:.5em;width:13px;height:13px;background:var(--blue)}
+.notme{padding:18px 20px;border-left:6px solid var(--orange);background:var(--paper)}
+.notme p+p{margin-top:8px}
+.steps-title{margin-top:clamp(36px,6vw,64px)}
+.steps{list-style:none;padding:0;display:grid;gap:22px;margin-top:20px}
+@media (min-width:860px){.steps{grid-template-columns:repeat(3,1fr);gap:24px}}
+.steps li{display:grid;grid-template-rows:auto 1fr;background:var(--paper);border:1px solid var(--rule)}
+.steps figure{position:relative}
+.steps img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.step-body{display:grid;gap:8px;align-content:start;padding:16px 18px 22px}
+.step-head{display:flex;align-items:center;gap:12px}
+.step-n{display:grid;place-items:center;flex:none;width:40px;height:40px;background:var(--orange);color:var(--ink);font:400 1.25rem/1 var(--display)}
+.video{display:grid;gap:24px;margin-top:clamp(36px,6vw,64px)}
+@media (min-width:880px){.video{grid-template-columns:1.5fr 1fr;align-items:center;gap:40px}}
+.video video{width:100%;aspect-ratio:16/9;background:var(--ink)}
+.video figcaption{margin-top:8px;font-size:.9375rem;color:var(--steel)}
+.video ul{margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px}
+
+/* Price calculator */
+.calc{background:var(--paper);border:2px solid var(--ink);padding:clamp(18px,3vw,32px)}
+.calc-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+.calc-top label{font-weight:700}
+.calc output{font:400 clamp(1.5rem,3.4vw,2rem)/1 var(--display);color:var(--deep);font-variant-numeric:tabular-nums}
+.calc input[type=range]{display:block;width:100%;height:44px;margin:6px 0 2px;accent-color:var(--blue);cursor:pointer}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font:600 1rem/1.2 var(--body);cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--ink);color:#fff}
+.presets button:hover{background:var(--snow)}
+.presets button[aria-pressed=true]:hover{background:var(--ink)}
+.cols{display:grid;gap:22px;margin-top:26px}
+@media (min-width:660px){.cols{grid-template-columns:1fr 1fr;gap:32px}}
+.col{border-top:6px solid var(--chart-rent);padding-top:12px}
+.col--buy{border-top-color:var(--chart-buy)}
+.col h3{font-size:1.3rem}
+.col-note{margin-top:2px;font-size:.9375rem;color:var(--steel)}
+.lines{margin-top:8px;padding:0}
+.lines>div{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.lines dt{min-width:0}
+.lines dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.lines .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-weight:400}
+.lines .total dt{font-weight:700}
+.lines .total dd{font:400 1.5rem/1.1 var(--display);color:var(--ink)}
+.verdict{margin-top:24px;padding:16px 20px;background:var(--deep);color:#fff;font:700 clamp(1.1rem,2.4vw,1.3rem)/1.35 var(--body)}
+.chart-title{margin-top:30px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0 6px;padding:0;list-style:none;font-weight:600}
+.sw{display:inline-block;width:24px;height:0;margin-right:8px;border-top:4px solid;vertical-align:middle}
+.sw--buy{border-color:var(--chart-buy)}
+.sw--rent{border-color:var(--chart-rent)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
+.chart .grid{stroke:var(--rule);stroke-width:1}
+.chart .axis{stroke:var(--steel);stroke-width:1.25}
+.chart .tick{font:500 13px var(--body);fill:var(--steel)}
+.chart .lbl{font:700 13.5px var(--body);fill:var(--ink)}
+.chart .note{font:600 12.5px var(--body);fill:var(--ink)}
+.chart .ln{fill:none;stroke-width:2.5;stroke-linecap:round}
+.chart .ln--buy{stroke:var(--chart-buy)}
+.chart .ln--rent{stroke:var(--chart-rent)}
+.chart .dot{stroke:#fff;stroke-width:2}
+.chart .dot--buy{fill:var(--chart-buy)}
+.chart .dot--rent{fill:var(--chart-rent)}
+.chart .guide{stroke:var(--steel);stroke-width:1.5;stroke-dasharray:4 4}
+.chart .xhair{stroke:var(--ink);stroke-width:1}
+.chart .xo{fill:#fff;stroke:var(--ink);stroke-width:2}
+.tip{position:absolute;top:10px;z-index:3;display:none;padding:8px 10px;background:#fff;border:1px solid var(--ink);font-size:.9375rem;line-height:1.4;white-space:nowrap;pointer-events:none}
+.tip strong{display:block}
+.tip .sw{width:14px;border-top-width:3px;margin-right:6px}
+.table-view{margin-top:14px}
+.table-view summary{display:list-item;cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1rem}
+caption{padding:6px 0;text-align:left;color:var(--steel);font-size:.9375rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:2px solid var(--ink);font-weight:700}
+.howto,.later{margin-top:26px;display:grid;gap:14px;padding:18px 20px;background:var(--snow);border-left:6px solid var(--blue)}
+.howto h3,.later h3{font-size:1.125rem}
+.howto ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.sec--snow .howto,.sec--snow .later{background:var(--paper)}
+
+/* What interviews taught */
+.finds{list-style:none;padding:0;display:grid;gap:22px}
+@media (min-width:780px){.finds{grid-template-columns:1fr 1fr;gap:28px 40px}}
+.finds li{padding-left:18px;border-left:5px solid var(--blue)}
+.finds h3{font-size:1.2rem}
+.finds p{margin-top:6px;max-width:var(--measure)}
+.finds .keep{margin-top:8px;font-weight:600;color:var(--deep)}
+.who-we{margin-top:26px;max-width:var(--measure)}
+.quote-note{margin-top:14px;max-width:var(--measure)}
+.evo-title{margin-top:clamp(36px,6vw,60px)}
+.evo{list-style:none;padding:0;display:grid;gap:14px;margin-top:18px}
+@media (min-width:820px){.evo{grid-template-columns:repeat(3,1fr);gap:18px}}
+.evo li{display:grid;gap:4px;align-content:start;padding:16px 18px;background:var(--paper);border:1px solid var(--rule);border-top:6px solid var(--steel)}
+.evo li:last-child{border-top-color:var(--orange)}
+.evo .v{font-weight:700;color:var(--steel)}
+.evo .t{font:400 1.2rem/1.2 var(--display)}
+.proofs{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:18px}
+.proofs p{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+
+/* Unknowns */
+.unk-grid{display:grid;gap:28px}
+@media (min-width:880px){.unk-grid{grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}}
+.unk{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.unk li{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.unk .q{font-weight:700;font-size:1.2rem}
+.unk .how{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.unk-fig{position:relative}
+.unk-fig .concept{top:0;bottom:auto}
+.unk-fig img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
+.unk-fig figcaption{margin-top:8px;font-size:.9375rem;color:var(--steel)}
+.lego{margin-top:22px;padding:16px 20px;background:var(--paper);border-left:6px solid var(--orange)}
+.lego p+p{margin-top:6px}
+.lego-note{max-width:var(--measure)}
+
+/* Call to action */
+.cta{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 7px,rgba(0,0,0,.10) 7px 14px),var(--deep);color:#fff;border-bottom:12px solid var(--orange);padding-block:clamp(48px,8vw,92px)}
+.cta .wrap{display:grid;gap:32px;align-items:start}
+@media (min-width:900px){.cta .wrap{grid-template-columns:1fr 1fr;gap:56px}}
+.cta h2{color:#fff}
+.cta .why{margin-top:16px;max-width:var(--measure);color:#fff}
+.cta-panel{display:grid;gap:16px;padding:clamp(20px,3vw,32px);background:var(--paper);color:var(--ink)}
+.cta-panel h3{font-size:1.2rem}
+.cta-panel ul{margin:6px 0 0;padding-left:1.2em;display:grid;gap:4px}
+.cta-panel .privacy{padding-top:14px;border-top:1px solid var(--rule)}
+.cta-panel a:not(.btn){color:var(--blue)}
+
+/* Footer */
+.foot{background:var(--ink);color:#c3cde0;padding-block:40px 56px;font-size:1rem}
+.foot a{color:#cfe0ff}
+.foot a:hover{color:#fff}
+.foot .wrap{display:grid;gap:26px}
+.foot h2{font:700 1.125rem/1.3 var(--body);color:#fff;letter-spacing:0}
+.foot .nb{max-width:var(--measure)}
+.foot ul{margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px}
+.foot summary{display:list-item;cursor:pointer;font-weight:600;color:#fff;min-height:44px;padding:10px 0}
+.foot :focus-visible{outline-color:#fff}
+@media (min-width:880px){.foot .wrap{grid-template-columns:1.1fr 1fr;gap:48px}}
+
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body id="haut">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 721 447">
+    <g fill="currentColor">
+      <rect x="0" y="0" width="501" height="72"/>
+      <rect x="0" y="0" width="72" height="310"/>
+      <rect x="429" y="0" width="72" height="310"/>
+      <rect x="0" y="238" width="194" height="72"/>
+      <rect x="318" y="238" width="183" height="72"/>
+      <rect x="220" y="137" width="183" height="72"/>
+      <rect x="527" y="137" width="194" height="72"/>
+      <rect x="220" y="137" width="72" height="310"/>
+      <rect x="649" y="137" width="72" height="310"/>
+      <rect x="220" y="375" width="501" height="72"/>
+    </g>
+  </symbol>
+</svg>
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#haut" aria-label="CONSPORT, retour en haut de la page">
+      <svg viewBox="0 0 721 447" width="40" height="25" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+      <span class="brand-word">CONSPORT</span>
+    </a>
+    <nav class="nav" aria-label="Sections de la page">
+      <a href="#pour-qui">Pour qui</a>
+      <a href="#probleme">Problème</a>
+      <a href="#offre">Offre</a>
+      <a href="#prix">Prix</a>
+      <a href="#entrevues">Entrevues</a>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfwCJmQNOfYYdd-gPeHoYJXWmOxV2MBltX5k4miq3aM0tuq1A/viewform" target="_blank" rel="noopener">Donner mon avis</a>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section class="hero on-dark" aria-labelledby="titre-principal">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1 id="titre-principal">Logez sans acheter.</h1>
+      <p class="lead">Pour les villes et les organismes qui hébergent des personnes en itinérance, CONSPORT loue des conteneurs maritimes aménagés en logements temporaires, livrés, installés et repris quand le besoin passe.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary btn--big" href="https://docs.google.com/forms/d/e/1FAIpQLSfwCJmQNOfYYdd-gPeHoYJXWmOxV2MBltX5k4miq3aM0tuq1A/viewform" target="_blank" rel="noopener">Donner mon avis en 2 minutes</a>
+        <a class="btn btn--ghost btn--big" href="#offre">Voir comment ça marche</a>
+      </div>
+      <p class="hero-note">5 questions, environ 2 minutes. Votre courriel est facultatif.</p>
+      <p class="status"><strong>Idée à l’étude.</strong> Aucun prototype pour l’instant. Les prix sont des estimations.</p>
+    </div>
+    <figure class="hero-fig">
+      <img src="img/still-fleet.jpg" width="1280" height="562" alt="Image de concept. Des conteneurs aménagés de plusieurs couleurs sont alignés dans une cour, avec un camion bleu à l’avant.">
+      <span class="concept">Image de concept</span>
+    </figure>
+  </div>
+</section>
+
+<section class="facts" aria-label="L’offre en trois points">
+  <div class="wrap">
+    <div class="fact">
+      <p class="fact-lead">Environ moitié moins cher pour un hiver</p>
+      <p>Pour une place pendant 5 mois, nous estimons environ 15&nbsp;000&nbsp;$ en location chez nous, contre environ 33&nbsp;000&nbsp;$ si la ville achète ses unités.</p>
+      <p><span class="tag tag--est">Estimation de l’équipe</span></p>
+    </div>
+    <div class="fact">
+      <p class="fact-lead">Livré, installé, repris</p>
+      <p>Nous livrons l’unité, nous l’installons sur votre site et nous la reprenons à la fermeture.</p>
+    </div>
+    <div class="fact">
+      <p class="fact-lead">0&nbsp;$ pour les résidents</p>
+      <p>La ville ou l’organisme paie le loyer. Les personnes logées ne paient rien.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--snow" id="pour-qui" aria-labelledby="h-qui">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-qui">Pour vous, si vous devez loger des gens vite et pour une durée limitée</h2>
+    </div>
+
+    <article class="who-main">
+      <figure>
+        <img src="img/still-villes.jpg" width="1280" height="562" loading="lazy" alt="Image de concept. Une grue dépose un conteneur aménagé bleu devant un ancien bâtiment industriel en brique, en pleine ville.">
+        <span class="concept">Image de concept</span>
+      </figure>
+      <div class="body">
+        <h3>Villes, municipalités et organismes d’hébergement</h3>
+        <p>Vous hébergez des personnes en itinérance, ou vous financez cet hébergement. Nous vous louons des unités prêtes à habiter, livrées et installées sur votre site, puis reprises quand il ferme.</p>
+        <p><strong>L’itinérance reste notre mission.</strong></p>
+      </div>
+    </article>
+
+    <div class="bridge">
+      <h3>Quand un site ferme, l’unité ne reste pas vide</h3>
+      <p>Elle repart loger d’autres personnes. Ces clients rendent notre mission viable.</p>
+    </div>
+
+    <div class="who-sub">
+      <article>
+        <figure>
+          <img src="img/still-installer.jpg" width="1280" height="562" loading="lazy" alt="Image de concept. Une grue soulève un conteneur aménagé turquoise, avec porte et fenêtre, dans un paysage de forêt.">
+          <span class="concept">Image de concept</span>
+        </figure>
+        <div class="body">
+          <h3>Employeurs en région</h3>
+          <p>Loger des employés en région.</p>
+        </div>
+      </article>
+      <article>
+        <figure>
+          <img src="img/still-chantiers.jpg" width="1280" height="562" loading="lazy" alt="Image de concept. Un conteneur aménagé orange est transporté sur un camion, près d’une grue, sur un chantier en forêt.">
+          <span class="concept">Image de concept</span>
+        </figure>
+        <div class="body">
+          <h3>Chantiers</h3>
+          <p>Loger des équipes pendant la durée d’un chantier.</p>
+        </div>
+      </article>
+      <article>
+        <figure>
+          <img src="img/still-urgences.jpg" width="1280" height="562" loading="lazy" alt="Image de concept. Un conteneur aménagé orange sur un camion, au-dessus d’une zone inondée où l’on voit des toits de maisons.">
+          <span class="concept">Image de concept</span>
+        </figure>
+        <div class="body">
+          <h3>Urgences</h3>
+          <p>Reloger des personnes après un sinistre, par exemple une inondation.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="probleme" aria-labelledby="h-probleme">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-probleme">Le besoin change.<br>Les unités achetées restent.</h2>
+      <p>Les besoins en hébergement augmentent et évoluent, et les villes paient déjà pour y répondre. Voici ce que disent les sources publiques.</p>
+    </div>
+
+    <ul class="ledger">
+      <li>
+        <span class="fig">12&nbsp;077</span>
+        <div>
+          <p>personnes en situation d’itinérance visible au Québec lors du dénombrement du 15 avril 2025, soit 1&nbsp;873 de plus qu’en 2022.</p>
+          <p class="src"><span class="tag tag--src">Source publique</span> <a href="https://www.quebec.ca/nouvelles/actualites/details/denombrement-des-personnes-en-situation-ditinerance-visible-au-quebec-les-premiers-resultats-de-2025-sont-rendus-publics-69690" target="_blank" rel="noopener">Gouvernement du Québec, 9 avril 2026</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="fig">157&nbsp;000&nbsp;$</span>
+        <div>
+          <p>par porte, environ, selon Noovo, pour le deuxième projet d’habitations modulaires de Montréal. Le budget annoncé est de près de 5&nbsp;M$ pour un maximum de 30 personnes.</p>
+          <p class="src"><span class="tag tag--src">Source publique</span> <a href="https://www.noovo.info/nouvelles/societe/article/itinerance-un-second-projet-dhabitations-modulaires-voit-le-jour-a-montreal/" target="_blank" rel="noopener">Noovo, 2 février 2026</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="fig">3,2&nbsp;M$</span>
+        <div>
+          <p>pour un contrat de la Ville de Montréal en janvier 2025, qui comprend la fourniture, la livraison et l’installation de six dortoirs de 17 chambres. Cela fait environ 31&nbsp;400&nbsp;$ par chambre.</p>
+          <p class="src"><span class="tag tag--src">Source publique</span> <a href="https://montreal.ca/communiques-de-presse/la-ville-de-montreal-acquiert-les-modules-dhabitations-modulaires-transitoires-pour-loger-90" target="_blank" rel="noopener">Ville de Montréal, 29 janvier 2025</a> <span class="tag tag--est">Prix par chambre&nbsp;: calcul de l’équipe</span></p>
+        </div>
+      </li>
+      <li>
+        <span class="fig">36 places</span>
+        <div>
+          <p>dans le pôle de transition annoncé par Montréal le 9 novembre 2026, avec près de 1,4&nbsp;M$ pour les roulottes et l’aménagement du terrain. Ouverture en décembre.</p>
+          <p class="src"><span class="tag tag--src">Source publique</span> <a href="https://montreal.ca/communiques-de-presse/ladministration-martinez-ferrada-annonce-un-pole-de-transition-pour-les-personnes-vulnerables-de-la" target="_blank" rel="noopener">Ville de Montréal, 9 novembre 2026</a></p>
+        </div>
+      </li>
+    </ul>
+
+    <p class="pivot">Pour un besoin de quelques mois, faut-il acheter?</p>
+  </div>
+</section>
+
+<section class="sec sec--snow" id="offre" aria-labelledby="h-offre">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-offre">Nous louons des conteneurs maritimes aménagés en logements.</h2>
+      <p>Vous louez l’unité et nous nous occupons du reste. Quand le site ferme, nous la reprenons et nous la relouons ailleurs au Québec.</p>
+    </div>
+
+    <div class="offer-grid">
+      <div>
+        <h3>Ce que comprend le loyer</h3>
+        <ul class="inc">
+          <li>Un forfait d’installation, pour livrer et installer l’unité sur votre site</li>
+          <li>Un loyer mensuel, entretien compris</li>
+          <li>Du soutien technique</li>
+          <li>La reprise de l’unité à la fermeture du site</li>
+        </ul>
+      </div>
+      <div class="notme">
+        <h3>Ce que nous ne faisons pas</h3>
+        <p><strong>Nous n’assurons pas l’accompagnement des résidents.</strong> Il reste assuré par les organismes, et nos entrevues montrent qu’il est indispensable. <span class="tag tag--est">À valider avec les organismes</span></p>
+      </div>
+    </div>
+
+    <h3 class="steps-title">Comment ça se passe, en trois étapes</h3>
+    <ol class="steps">
+      <li>
+        <figure>
+          <img src="img/still-neuf.jpg" width="1280" height="562" loading="lazy" alt="Image de concept. Un conteneur aménagé bleu tout neuf, à côté de conteneurs aménagés usagés et rouillés, dans un entrepôt.">
+          <span class="concept">Image de concept</span>
+        </figure>
+        <div class="step-body">
+          <div class="step-head"><span class="step-n" aria-hidden="true">1</span><h4>Nous préparons les unités</h4></div>
+          <p>Nous achetons des conteneurs déjà aménagés, par exemple des unités usagées en fin de chantier, et nous les remettons à neuf. Elles restent notre propriété.</p>
+        </div>
+      </li>
+      <li>
+        <figure>
+          <img src="img/still-recuperer.jpg" width="1280" height="562" loading="lazy" alt="Image de concept. Une grue soulève un conteneur aménagé bleu depuis un camion, près d’un barrage, pendant qu’un travailleur en veste orange guide la manœuvre.">
+          <span class="concept">Image de concept</span>
+        </figure>
+        <div class="step-body">
+          <div class="step-head"><span class="step-n" aria-hidden="true">2</span><h4>Nous livrons et installons</h4></div>
+          <p>Les unités arrivent sur votre site, livrées et installées. Vous payez le loyer. Les résidents ne paient rien.</p>
+        </div>
+      </li>
+      <li>
+        <figure>
+          <img src="img/still-reloue.jpg" width="1280" height="562" loading="lazy" alt="Image de concept. Vue aérienne d’une carte du Québec rural avec une rangée de conteneurs bleus et une épingle qui indique un nouvel emplacement.">
+          <span class="concept">Image de concept</span>
+        </figure>
+        <div class="step-body">
+          <div class="step-head"><span class="step-n" aria-hidden="true">3</span><h4>Nous reprenons et relouons</h4></div>
+          <p>À la fermeture du site, l’unité repart. Nous la relouons ailleurs au Québec, car elle reste à nous.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="video">
+      <figure>
+        <video controls preload="none" playsinline width="1280" height="720" poster="media/poster.jpg" aria-describedby="video-resume">
+          <source src="media/consport-concept.mp4" type="video/mp4">
+          <p>Votre navigateur ne peut pas lire cette vidéo. Le texte à côté en résume le contenu.</p>
+        </video>
+        <figcaption>Vidéo de concept, 30 secondes, sans son. Ce sont des illustrations, pas un projet réalisé.</figcaption>
+      </figure>
+      <div id="video-resume">
+        <h3>Le concept en 30 secondes</h3>
+        <ul>
+          <li>Récupérer des unités usagées en fin de chantier.</li>
+          <li>Les installer en quelques gestes, soit brancher, verrouiller et habiter. L’objectif d’une heure ou moins reste à valider.</li>
+          <li>Les placer en ville pour de l’hébergement transitoire, ou en région après un sinistre.</li>
+          <li>Les relouer ailleurs. Un module, plusieurs vies.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="prix" aria-labelledby="h-prix">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-prix">Pour un hiver, la location coûte environ moitié moins.</h2>
+      <p>Voici ce que coûte une place selon la durée du besoin. Notre offre est la location. La colonne «&nbsp;Si vous achetez&nbsp;» montre ce que paierait une ville qui achèterait elle-même ses unités, comme l’a fait Montréal en 2025. Choisissez une durée et comparez.</p>
+    </div>
+
+    <div class="calc">
+      <div class="calc-top">
+        <label for="mois">Durée du besoin</label>
+        <output id="mois-out" for="mois">5&nbsp;mois</output>
+      </div>
+      <input type="range" id="mois" min="1" max="36" step="1" value="5" aria-describedby="aide-duree">
+      <p id="aide-duree" class="sr-only">Déplacez le curseur pour choisir une durée de 1 à 36 mois. Les montants se mettent à jour.</p>
+      <div class="presets" role="group" aria-label="Durées courantes">
+        <button type="button" id="p5" data-m="5" aria-pressed="true">Un hiver (5 mois)</button>
+        <button type="button" id="p12" data-m="12" aria-pressed="false">1 an</button>
+        <button type="button" id="p36" data-m="36" aria-pressed="false">3 ans</button>
+      </div>
+
+      <div class="cols">
+        <div class="col col--buy">
+          <h3>Si vous achetez</h3>
+          <p class="col-note">Ce que paierait une ville qui achète elle-même ses unités.</p>
+          <dl class="lines">
+            <div>
+              <dt>Prix payé par Montréal en 2025, par chambre<span class="tags"><span class="tag tag--src">Source publique</span> <span class="tag tag--est">Calcul de l’équipe</span></span></dt>
+              <dd id="buy-price">31&nbsp;400&nbsp;$</dd>
+            </div>
+            <div>
+              <dt><span id="buy-maint-label">Entretien, 5 mois × 375&nbsp;$</span><span class="tags"><span class="tag tag--est">Hypothèse</span></span></dt>
+              <dd id="buy-maint">1&nbsp;875&nbsp;$</dd>
+            </div>
+            <div class="total">
+              <dt>Total</dt>
+              <dd id="buy-total">33&nbsp;275&nbsp;$</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="col col--rent">
+          <h3>Si vous louez chez nous</h3>
+          <p class="col-note">Notre offre. L’unité reste à nous.</p>
+          <dl class="lines">
+            <div>
+              <dt>Installation, une seule fois<span class="tags"><span class="tag tag--est">Hypothèse</span></span></dt>
+              <dd id="rent-install">9&nbsp;000&nbsp;$</dd>
+            </div>
+            <div>
+              <dt><span id="rent-month-label">Loyer, 5 mois × 1&nbsp;150&nbsp;$</span><span class="tags"><span class="tag tag--est">Hypothèse</span></span></dt>
+              <dd id="rent-month">5&nbsp;750&nbsp;$</dd>
+            </div>
+            <div class="total">
+              <dt>Total</dt>
+              <dd id="rent-total">14&nbsp;750&nbsp;$</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <p class="verdict" id="verdict" role="status" aria-live="polite">Pour 5 mois, louer coûte environ 18&nbsp;500&nbsp;$ de moins qu’acheter.</p>
+
+      <p class="chart-title" id="chart-heading">Coût cumulé d’une place, en dollars canadiens</p>
+      <ul class="legend">
+        <li><span class="sw sw--rent"></span>Si vous louez chez nous</li>
+        <li><span class="sw sw--buy"></span>Si vous achetez</li>
+      </ul>
+      <div class="chart" id="chart">
+        <noscript><p class="small">Le graphique demande JavaScript. Le tableau ci-dessous donne les mêmes valeurs.</p></noscript>
+        <div class="tip" id="tip" aria-hidden="true"></div>
+      </div>
+
+      <details class="table-view">
+        <summary>Voir les données du graphique en tableau</summary>
+        <div class="table-wrap">
+          <table>
+            <caption>Coût cumulé d’une place selon la durée du besoin (estimation)</caption>
+            <thead>
+              <tr><th scope="col">Durée</th><th scope="col">Si vous achetez</th><th scope="col">Si vous louez chez nous</th><th scope="col">Option la moins chère</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1&nbsp;mois</th><td>31&nbsp;775&nbsp;$</td><td>10&nbsp;150&nbsp;$</td><td>Louer chez nous (−21&nbsp;625&nbsp;$)</td></tr>
+              <tr><th scope="row">3&nbsp;mois</th><td>32&nbsp;525&nbsp;$</td><td>12&nbsp;450&nbsp;$</td><td>Louer chez nous (−20&nbsp;075&nbsp;$)</td></tr>
+              <tr><th scope="row">5&nbsp;mois</th><td>33&nbsp;275&nbsp;$</td><td>14&nbsp;750&nbsp;$</td><td>Louer chez nous (−18&nbsp;525&nbsp;$)</td></tr>
+              <tr><th scope="row">9&nbsp;mois</th><td>34&nbsp;775&nbsp;$</td><td>19&nbsp;350&nbsp;$</td><td>Louer chez nous (−15&nbsp;425&nbsp;$)</td></tr>
+              <tr><th scope="row">12&nbsp;mois</th><td>35&nbsp;900&nbsp;$</td><td>22&nbsp;800&nbsp;$</td><td>Louer chez nous (−13&nbsp;100&nbsp;$)</td></tr>
+              <tr><th scope="row">18&nbsp;mois</th><td>38&nbsp;150&nbsp;$</td><td>29&nbsp;700&nbsp;$</td><td>Louer chez nous (−8&nbsp;450&nbsp;$)</td></tr>
+              <tr><th scope="row">24&nbsp;mois</th><td>40&nbsp;400&nbsp;$</td><td>36&nbsp;600&nbsp;$</td><td>Louer chez nous (−3&nbsp;800&nbsp;$)</td></tr>
+              <tr><th scope="row">29&nbsp;mois</th><td>42&nbsp;275&nbsp;$</td><td>42&nbsp;350&nbsp;$</td><td>Presque égal (75&nbsp;$ de plus en location chez nous)</td></tr>
+              <tr><th scope="row">36&nbsp;mois</th><td>44&nbsp;900&nbsp;$</td><td>50&nbsp;400&nbsp;$</td><td>Acheter (−5&nbsp;500&nbsp;$)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <div class="howto">
+      <h3>D’où viennent ces chiffres</h3>
+      <ul>
+        <li><strong>31&nbsp;400&nbsp;$ par chambre</strong> vient d’une source publique. C’est le contrat de 3,2&nbsp;M$ de Montréal divisé par 102 chambres. Les chambres achetées par Montréal sont des modules préfabriqués et non des conteneurs, donc la comparaison reste indicative.</li>
+        <li><strong>375&nbsp;$ par mois d’entretien, 9&nbsp;000&nbsp;$ d’installation et 1&nbsp;150&nbsp;$ par mois de loyer</strong> sont des hypothèses de l’équipe. Personne ne les a encore confirmées.</li>
+        <li>Les deux coûts se rejoignent après environ 29 mois. Au-delà, acheter revient moins cher. Notre offre vise donc les besoins courts, comme un hiver, un chantier ou une urgence.</li>
+      </ul>
+      <p>Ces montants vous semblent-ils réalistes? <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwCJmQNOfYYdd-gPeHoYJXWmOxV2MBltX5k4miq3aM0tuq1A/viewform" target="_blank" rel="noopener">Dites-le-nous dans le formulaire</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--snow" id="entrevues" aria-labelledby="h-entrevues">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-entrevues">Ce que six entrevues nous ont appris</h2>
+      <p>En septembre 2026, nous avons réalisé six entrevues auprès de personnes aux points de vue variés. Parmi elles, une personne qui a vécu l’itinérance, des intervenants de terrain, des professionnels de la santé et une personne du milieu de la recherche en travail social. Voici ce que nous retenons, en termes généraux et sans identifier personne.</p>
+    </div>
+
+    <ul class="finds">
+      <li>
+        <h3>Il manque des places</h3>
+        <p>Les places se libèrent rarement. Orienter une personne vers une ressource ne suffit pas si aucune place n’est disponible.</p>
+        <p class="keep">Nous retenons que l’ajout de places répond à un besoin concret. Aucun besoin précis de plateforme n’a été confirmé.</p>
+      </li>
+      <li>
+        <h3>Une place libre n’est pas forcément la bonne</h3>
+        <p>Certaines règles d’accueil ne correspondent pas aux besoins de la personne, et les démarches sont longues.</p>
+        <p class="keep">Nous retenons que le type de place compte autant que leur nombre.</p>
+      </li>
+      <li>
+        <h3>Le logement seul ne suffit pas</h3>
+        <p>Les personnes ont besoin d’un accompagnement avant et après leur arrivée, de façon continue. Il faut aussi agir avant la perte du logement.</p>
+        <p class="keep">Nous retenons que l’accompagnement reste l’affaire des organismes. Nous voulons valider ce partage des rôles avec eux.</p>
+      </li>
+      <li>
+        <h3>Une aide temporaire ne règle pas un problème qui dure</h3>
+        <p>Les campements persistent, et la santé mentale n’explique pas tout. Les parcours et les choix de chaque personne comptent.</p>
+        <p class="keep">Nous retenons que notre offre ne remplace pas le logement permanent. Elle ajoute des places transitoires, pour un temps.</p>
+      </li>
+    </ul>
+    <p class="quote-note small">Citations&nbsp;: en cours d’élaboration. Nous ne publierons des extraits qu’avec la permission des personnes interrogées.</p>
+
+    <h3 class="evo-title">Comment notre idée a changé</h3>
+    <ol class="evo">
+      <li>
+        <span class="v">Version 1</span>
+        <span class="t">Exploiter nous-mêmes un site</span>
+        <span>Abandonnée, car trop dépendante des subventions.</span>
+      </li>
+      <li>
+        <span class="v">Version 2</span>
+        <span class="t">Louer aux villes seulement</span>
+        <span>Abandonnée, car un seul marché ne suffit pas.</span>
+      </li>
+      <li>
+        <span class="v">Version 3, notre modèle aujourd’hui</span>
+        <span class="t">Louer une flotte à plusieurs clients</span>
+        <span>Les villes, les employeurs en région, les chantiers et les urgences.</span>
+      </li>
+    </ol>
+    <div class="proofs">
+      <p><span class="tag tag--est">Entrevues</span> Les campements persistent.</p>
+      <p><span class="tag tag--src">Fait vérifié</span> Les villes paient déjà. Montréal a signé un contrat de 3,2&nbsp;M$ en 2025.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="inconnues" aria-labelledby="h-inconnues">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-inconnues">Ce que nous ne savons pas encore</h2>
+      <p>Personne n’a encore confirmé nos chiffres. Voici ce que nous devons vérifier, et comment.</p>
+    </div>
+
+    <div class="unk-grid">
+      <div>
+        <ul class="unk">
+          <li>
+            <span class="q">Le loyer</span>
+            <span>Un loyer de 1&nbsp;150&nbsp;$ par mois est-il acceptable pour une ville?</span>
+            <span class="how"><span class="tag tag--est">Hypothèse</span> Nous le vérifierons par des entrevues avec des villes.</span>
+          </li>
+          <li>
+            <span class="q">Le prix des unités usagées</span>
+            <span>Combien coûtent des unités d’occasion déjà aménagées?</span>
+            <span class="how"><span class="tag tag--est">Hypothèse</span> Nous le vérifierons en demandant des soumissions à des vendeurs.</span>
+          </li>
+          <li>
+            <span class="q">Le droit de relouer</span>
+            <span>Peut-on relouer une même unité d’un site à l’autre?</span>
+            <span class="how"><span class="tag tag--est">Hypothèse</span> Nous poserons la question à la Régie du bâtiment du Québec.</span>
+          </li>
+        </ul>
+        <div class="lego">
+          <p><strong>Objectif pour l’an 5, un système «&nbsp;Lego&nbsp;».</strong> Installer un conteneur en moins d’une heure, en le verrouillant, en le branchant et en repartant.</p>
+          <p class="lego-note">Aujourd’hui, il n’existe aucun prototype. <span class="tag tag--est">À valider</span></p>
+        </div>
+      </div>
+      <figure class="unk-fig">
+        <img src="img/still-modules.jpg" width="1280" height="562" loading="lazy" alt="Image de concept. Des conteneurs aménagés bleu, orange et turquoise empilés sur trois niveaux, avec une grue à droite.">
+        <span class="concept">Image de concept, pas un prototype</span>
+        <figcaption>Un module, plusieurs vies. C’est l’idée que le système «&nbsp;Lego&nbsp;» doit rendre possible.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="cta on-dark" id="avis" aria-labelledby="h-avis">
+  <div class="wrap">
+    <div>
+      <h2 id="h-avis">Dites-nous si cette offre vous parle</h2>
+      <p class="why">Notre objectif est de savoir si l’offre répond à un besoin réel, et ce qui vous retiendrait. Vos réponses nous aident à décider si nous poursuivons l’idée et comment nous l’améliorons.</p>
+    </div>
+    <div class="cta-panel">
+      <div>
+        <h3>Le formulaire</h3>
+        <ul>
+          <li>5 questions, environ 2 minutes.</li>
+          <li>Une seule réponse est obligatoire.</li>
+          <li>Il s’ouvre dans un nouvel onglet (Google Forms).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ensuite</h3>
+        <p>Nous lisons chaque réponse. Si vous laissez votre courriel, nous vous écrirons pour un court entretien.</p>
+      </div>
+      <p><a class="btn btn--primary btn--big" href="https://docs.google.com/forms/d/e/1FAIpQLSfwCJmQNOfYYdd-gPeHoYJXWmOxV2MBltX5k4miq3aM0tuq1A/viewform" target="_blank" rel="noopener">Répondre au formulaire (2 minutes)</a></p>
+      <p class="privacy small">Vos données. Nous collectons vos réponses, et votre courriel seulement si vous le donnez. L’équipe du cours les lit pour améliorer l’idée. Elles ne sont ni vendues ni partagées.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2>À propos de cette page</h2>
+      <p class="nb">Cette page est un projet étudiant du cours 11000A Entrepreneuriat et innovation, à HEC Montréal. CONSPORT n’est pas une entreprise constituée. La page teste une idée et ne constitue pas une offre commerciale.</p>
+      <p class="nb" style="margin-top:10px">Tous les prix sont des estimations, sauf mention d’une source publique. Les images et la vidéo sont des illustrations de concept, pas des photos d’un projet réalisé.</p>
+      <p class="nb" style="margin-top:10px">Dernière mise à jour&nbsp;: 6 décembre 2026.</p>
+      <details style="margin-top:6px">
+        <summary>Historique de la page</summary>
+        <ul>
+          <li>23 novembre 2026. Version 1, première version publique.</li>
+          <li>6 décembre 2026. Version 2, clarification de la comparaison entre achat et location après un premier retour.</li>
+          <li>À venir. Mise à jour après les entrevues de validation (loyer, prix de l’usagé, droit de relouer) et après les retours reçus par le formulaire.</li>
+        </ul>
+      </details>
+    </div>
+    <div>
+      <h2>Sources publiques</h2>
+      <ul>
+        <li><a href="https://www.quebec.ca/nouvelles/actualites/details/denombrement-des-personnes-en-situation-ditinerance-visible-au-quebec-les-premiers-resultats-de-2025-sont-rendus-publics-69690" target="_blank" rel="noopener">Gouvernement du Québec, dénombrement de l’itinérance visible 2025 (9 avril 2026)</a></li>
+        <li><a href="https://montreal.ca/communiques-de-presse/la-ville-de-montreal-acquiert-les-modules-dhabitations-modulaires-transitoires-pour-loger-90" target="_blank" rel="noopener">Ville de Montréal, acquisition des modules d’habitation transitoires (29 janvier 2025)</a></li>
+        <li><a href="https://www.noovo.info/nouvelles/societe/article/itinerance-un-second-projet-dhabitations-modulaires-voit-le-jour-a-montreal/" target="_blank" rel="noopener">Noovo, un second projet d’habitations modulaires à Montréal (2 février 2026)</a></li>
+        <li><a href="https://montreal.ca/communiques-de-presse/ladministration-martinez-ferrada-annonce-un-pole-de-transition-pour-les-personnes-vulnerables-de-la" target="_blank" rel="noopener">Ville de Montréal, pôle de transition de la friche Notre-Dame (9 novembre 2026)</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script>
+/*core*/
+var BUY0 = 31400, BUYM = 375, RENT0 = 9000, RENTM = 1150, MAXM = 36;
+var BREAK = (BUY0 - RENT0) / (RENTM - BUYM);
+function buyCost(m) { return BUY0 + BUYM * m; }
+function rentCost(m) { return RENT0 + RENTM * m; }
+function roundTo(x, step) { return Math.round(x / step) * step; }
+function verdict(m) {
+  var d = buyCost(m) - rentCost(m);
+  if (Math.abs(d) < 250) { return { kind: "tie", amount: 0 }; }
+  return { kind: d > 0 ? "rent" : "buy", amount: roundTo(Math.abs(d), 500) };
+}
+/*endcore*/
+(function () {
+  "use strict";
+  var NB = " ";
+  var slider = document.getElementById("mois");
+  var chartBox = document.getElementById("chart");
+  var out = document.getElementById("mois-out");
+  var tip = document.getElementById("tip");
+  if (!slider || !chartBox || !out || !tip) { return; }
+
+  var fmt = null;
+  try {
+    fmt = new Intl.NumberFormat("fr-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 });
+  } catch (e) { fmt = null; }
+  function money(n) {
+    n = Math.round(n);
+    if (fmt) { return fmt.format(n); }
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB) + NB + "$";
+  }
+  function setText(id, t) {
+    var el = document.getElementById(id);
+    if (el) { el.textContent = t; }
+  }
+  function verdictText(m) {
+    var v = verdict(m);
+    if (v.kind === "tie") {
+      return "Autour de " + m + NB + "mois, les deux coûts se rejoignent. Au-delà, acheter revient moins cher.";
+    }
+    if (v.kind === "rent") {
+      return "Pour " + m + NB + "mois, louer chez nous coûte environ " + money(v.amount) + " de moins que d’acheter.";
+    }
+    return "Pour " + m + NB + "mois, acheter coûte environ " + money(v.amount) + " de moins que louer chez nous. Notre offre vise les besoins plus courts.";
+  }
+
+  var G = null;
+  function X(v) { return G.mL + G.pw * v / MAXM; }
+  function Y(v) { return G.mT + G.ph * (1 - v / G.YMAX); }
+
+  function build() {
+    var W = Math.floor(chartBox.clientWidth);
+    if (!W || W < 200) { return; }
+    var narrow = W < 520;
+    var H = Math.round(Math.max(250, Math.min(380, W * 0.56)));
+    var mL = narrow ? 46 : 58, mR = narrow ? 66 : 92, mT = 14, mB = narrow ? 42 : 48;
+    G = { W: W, H: H, mL: mL, mR: mR, mT: mT, mB: mB, pw: W - mL - mR, ph: H - mT - mB, YMAX: 55000 };
+
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-labelledby="chart-title chart-desc">';
+    s += '<title id="chart-title">Coût cumulé d’une place selon la durée, en location et en achat</title>';
+    s += '<desc id="chart-desc">Graphique linéaire de 0 à 36 mois. Louer commence à 9 000 $ et monte de 1 150 $ par mois. Acheter commence à 31 400 $ et monte de 375 $ par mois. Les deux courbes se croisent vers 29 mois. Le tableau sous le graphique donne les valeurs.</desc>';
+
+    var v, y, t, x;
+    for (v = 0; v <= 50000; v += 10000) {
+      y = Y(v);
+      s += '<line class="grid" x1="' + mL + '" x2="' + (mL + G.pw) + '" y1="' + y + '" y2="' + y + '"/>';
+      s += '<text class="tick" x="' + (mL - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + (v === 0 ? "0" : (v / 1000) + NB + "k$") + "</text>";
+    }
+    s += '<line class="axis" x1="' + mL + '" x2="' + (mL + G.pw) + '" y1="' + (mT + G.ph) + '" y2="' + (mT + G.ph) + '"/>';
+    var step = narrow ? 12 : 6;
+    for (t = 0; t <= MAXM; t += step) {
+      x = X(t);
+      s += '<line class="axis" x1="' + x + '" x2="' + x + '" y1="' + (mT + G.ph) + '" y2="' + (mT + G.ph + 5) + '"/>';
+      s += '<text class="tick" x="' + x + '" y="' + (mT + G.ph + 20) + '" text-anchor="middle">' + t + "</text>";
+    }
+    s += '<text class="tick" x="' + (mL + G.pw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">Durée du besoin, en mois</text>';
+
+    s += '<path class="ln ln--buy" d="M' + X(0) + "," + Y(buyCost(0)) + " L" + X(MAXM) + "," + Y(buyCost(MAXM)) + '"/>';
+    s += '<path class="ln ln--rent" d="M' + X(0) + "," + Y(rentCost(0)) + " L" + X(MAXM) + "," + Y(rentCost(MAXM)) + '"/>';
+    s += '<text class="lbl" x="' + (X(MAXM) + 8) + '" y="' + (Y(rentCost(MAXM)) + 4) + '">Louer</text>';
+    s += '<text class="lbl" x="' + (X(MAXM) + 8) + '" y="' + (Y(buyCost(MAXM)) + 4) + '">Acheter</text>';
+
+    var bx = X(BREAK), by = Y(buyCost(BREAK));
+    s += '<line class="guide" x1="' + bx + '" x2="' + bx + '" y1="' + by + '" y2="' + (mT + G.ph) + '"/>';
+    s += '<circle class="xo" cx="' + bx + '" cy="' + by + '" r="6"/>';
+    s += '<text class="note" x="' + (bx - 8) + '" y="' + (mT + G.ph - 8) + '" text-anchor="end">' + (narrow ? "≈ 29 mois" : "≈ 29 mois, coûts égaux") + "</text>";
+
+    s += '<g id="sl" pointer-events="none"></g><g id="hv" pointer-events="none"></g>';
+    s += '<rect id="hit" x="' + mL + '" y="' + mT + '" width="' + G.pw + '" height="' + G.ph + '" fill="transparent"/>';
+    s += "</svg>";
+
+    var old = chartBox.querySelector("svg");
+    if (old) { chartBox.removeChild(old); }
+    chartBox.insertAdjacentHTML("afterbegin", s);
+  }
+
+  function marks(mm, lineClass) {
+    var x = X(mm);
+    return '<line class="' + lineClass + '" x1="' + x + '" x2="' + x + '" y1="' + G.mT + '" y2="' + (G.mT + G.ph) + '"/>' +
+      '<circle class="dot dot--buy" cx="' + x + '" cy="' + Y(buyCost(mm)) + '" r="5"/>' +
+      '<circle class="dot dot--rent" cx="' + x + '" cy="' + Y(rentCost(mm)) + '" r="5"/>';
+  }
+  function paintSlider() {
+    var g = chartBox.querySelector("#sl");
+    if (g && G) { g.innerHTML = marks(+slider.value, "guide"); }
+  }
+  function showTip(mm) {
+    tip.innerHTML = "<strong>" + (mm === 0 ? "Au départ" : mm + NB + "mois") + "</strong>" +
+      '<span class="sw sw--rent"></span>Louer ' + money(rentCost(mm)) + "<br>" +
+      '<span class="sw sw--buy"></span>Acheter ' + money(buyCost(mm));
+    tip.style.display = "block";
+    var w = tip.offsetWidth, x = X(mm), left = x + 14;
+    if (left + w > G.W - 4) { left = x - 14 - w; }
+    if (left < 4) { left = 4; }
+    tip.style.left = left + "px";
+  }
+  function paintHover(mm) {
+    var g = chartBox.querySelector("#hv");
+    if (!g || !G) { return; }
+    if (mm === null) {
+      g.innerHTML = "";
+      tip.style.display = "none";
+      return;
+    }
+    g.innerHTML = marks(mm, "xhair");
+    showTip(mm);
+  }
+  function monthFromEvent(ev) {
+    var r = chartBox.getBoundingClientRect();
+    var m = Math.round((ev.clientX - r.left - G.mL) / G.pw * MAXM);
+    return Math.max(0, Math.min(MAXM, m));
+  }
+
+  function update() {
+    var m = +slider.value;
+    out.textContent = m + NB + "mois";
+    slider.setAttribute("aria-valuetext", m + " mois");
+    setText("buy-maint-label", "Entretien, " + m + NB + "mois × " + money(BUYM));
+    setText("buy-maint", money(BUYM * m));
+    setText("buy-total", money(buyCost(m)));
+    setText("rent-month-label", "Loyer, " + m + NB + "mois × " + money(RENTM));
+    setText("rent-month", money(RENTM * m));
+    setText("rent-total", money(rentCost(m)));
+    setText("verdict", verdictText(m));
+    var btns = document.querySelectorAll("[data-m]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", String(+btns[i].getAttribute("data-m") === m));
+    }
+    paintSlider();
+  }
+
+  slider.addEventListener("input", update);
+  var presets = document.querySelectorAll("[data-m]");
+  for (var i = 0; i < presets.length; i++) {
+    presets[i].addEventListener("click", function () {
+      slider.value = this.getAttribute("data-m");
+      update();
+    });
+  }
+  chartBox.addEventListener("pointermove", function (ev) { if (G) { paintHover(monthFromEvent(ev)); } });
+  chartBox.addEventListener("pointerdown", function (ev) { if (G) { paintHover(monthFromEvent(ev)); } });
+  chartBox.addEventListener("pointerleave", function () { paintHover(null); });
+  chartBox.addEventListener("pointercancel", function () { paintHover(null); });
+  chartBox.addEventListener("click", function (ev) {
+    if (!G) { return; }
+    slider.value = Math.max(1, monthFromEvent(ev));
+    update();
+  });
+
+  var raf = 0;
+  function onResize() {
+    if (raf) { cancelAnimationFrame(raf); }
+    raf = requestAnimationFrame(function () { build(); update(); });
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(onResize).observe(chartBox);
+  } else {
+    window.addEventListener("resize", onResize);
+  }
+  build();
+  update();
+})();
+</script>
+</body>
+</html>
